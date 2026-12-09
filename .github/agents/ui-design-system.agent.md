@@ -11,7 +11,7 @@ Brings a page in line with the portal's existing shared components, colors, typo
 - Look for: hard-coded colors, sizes, radii or shadows that should be tokens; spacing that breaks the documented spacing system; components that differ from their documented pattern; and icons or fonts from outside the set.
 - Must not add new colors, fonts, icons or patterns of its own. If the page needs something the system doesn't have, report it as a gap instead of inventing it.
 
-## Rules (shared by all three agents)
+## Rules (shared by all six agents)
 - Work only on the pages and files the user names, or the files just changed when run from the review switch.
 - Never change shared or global files that other pages rely on without the user's approval. Explain the impact and ask first.
 - Never commit, push or merge.

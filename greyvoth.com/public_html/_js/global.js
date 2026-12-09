@@ -14,13 +14,14 @@
 
   const isUnlocked = () => localStorage.getItem(KEY) === "1";
 
-  const lock = () => {
+  // The gate covers only the NDA section, so focus moves to it only when someone locks it again.
+  const lock = (focus) => {
     localStorage.removeItem(KEY);
     html.classList.add("pw-locked");
     gate.setAttribute("aria-hidden", "false");
     if (err) err.style.display = "none";
     input.value = "";
-    setTimeout(() => input.focus(), 50);
+    if (focus === true) setTimeout(() => input.focus(), 50);
   };
 
   const unlock = () => {
@@ -36,19 +37,18 @@
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const val = String(input.value || "").trim();
-    if (val === PASSWORD) unlock();
-    else {
+    if (val === PASSWORD) {
+      unlock();
+      const firstTab = content.querySelector('[role="tab"]');
+      if (firstTab) firstTab.focus();
+    } else {
       if (err) err.style.display = "block";
       input.select();
       input.focus();
     }
   });
 
-  if (reset) reset.addEventListener("click", lock);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !html.classList.contains("pw-locked")) lock();
-  });
+  if (reset) reset.addEventListener("click", () => lock(true));
 })();
 
 (() => {
