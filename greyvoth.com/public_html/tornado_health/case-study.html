@@ -10,13 +10,10 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css"
-        integrity="sha384-AGSGRaBRodcsy1n0F2zMm+LfXuZry/ZJ6nfio36UgMuNBs/AOC8ciJ7py4SgkpoY" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css"
-        integrity="sha384-H/BU8KfYKZ0VK4RJyclToSd6x8TmMY4/Rym2YtHXnGQOUZAoLIYIaOxkIfyTAuVh" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="preload" href="assets/fonts/fa-solid-900-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/portal.css">
   <link rel="preload" href="partials/header.html" as="fetch" crossorigin="anonymous">
   <link rel="preload" href="partials/footer.html" as="fetch" crossorigin="anonymous">
@@ -98,7 +95,7 @@
                 <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">Accessibility, WCAG 2.2 AA</p><span class="badge badge-success"><span>0 violations</span></span></div><p class="small text-body-secondary mb-0">axe-core 4.14.1 (every WCAG 2.0, 2.1 and 2.2 A and AA rule, plus best practices) in a real browser, Microsoft Edge 158. All 22 pages at 375px and 1280px, and in their states: form errors, open menus and dialogs, the phone menu, flipped ID cards, search results and empty states, sent messages, each appeal step.</p></li>
                 <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">What axe can&#x27;t see</p><span class="badge badge-success"><span>Fixed and re-measured</span></span></div><p class="small text-body-secondary mb-0">Scripted measurements: checkbox and radio outlines (1.8:1 contrast, now 5:1), where focus lands after every action, no focus ring drawn on arrival, and the optical centering of arrows, badges and counters, measured in pixels.</p></li>
                 <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">Valid HTML</p><span class="badge badge-success"><span>0 errors</span></span></div><p class="small text-body-secondary mb-0">html-validate 8.18.2, standard rules, on all 22 pages, both shared partials, and each page as rendered in the browser.</p></li>
-                <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">Consistent structure</p><span class="badge badge-success"><span>0 problems</span></span></div><p class="small text-body-secondary mb-0">A script checks every page: the same head (Bootstrap and Font Awesome from a CDN with integrity hashes), one h1, landmarks, heading order, unique ids, no inline styles, no !important.</p></li>
+                <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">Consistent structure</p><span class="badge badge-success"><span>0 problems</span></span></div><p class="small text-body-secondary mb-0">A script checks every page: the same head (Bootstrap from a CDN with integrity hashes, the site&#x27;s own icon subset), one h1, landmarks, heading order, unique ids, no inline styles, no !important.</p></li>
                 <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">Links</p><span class="badge badge-success"><span>0 broken</span></span></div><p class="small text-body-secondary mb-0">Every link and #section jump on all pages and in the shared header and footer, checked against real files and ids.</p></li>
                 <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">Layout shift while loading</p><span class="badge badge-success"><span>Under 0.01 everywhere</span></span></div><p class="small text-body-secondary mb-0">On a slowed connection (150ms latency, about 1.6 Mbps, 4× slower CPU) with an empty cache, every page at 320, 375, 768 and 1280px. Worst: 0.008 (Claims, 320px). Before the fixes: up to 0.45.</p></li>
                 <li class="cs-test"><div class="cs-test-head"><p class="fw-semibold mb-0">Small screens and zoom</p><span class="badge badge-success"><span>No sideways scrolling</span></span></div><p class="small text-body-secondary mb-0">Every page at 375px and 1280px; most also at 320, 768, 1024 and 1440px. 320px wide is the same as 400% zoom on a laptop.</p></li>

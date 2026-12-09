@@ -11,7 +11,7 @@ Reviews a page's code for organization, duplication and consistent element usage
 - Must not change how the page looks or behaves. Verify that after your changes the rendered page and its interactions are the same as before.
 - Report anything outside that job instead of fixing it.
 
-## Rules (shared by all three agents)
+## Rules (shared by all six agents)
 - Work only on the pages and files the user names, or the files just changed when run from the review switch.
 - Never change shared or global files that other pages rely on without the user's approval. Explain the impact and ask first.
 - Never commit, push or merge.

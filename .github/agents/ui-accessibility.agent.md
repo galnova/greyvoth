@@ -12,7 +12,7 @@ Finds and fixes accessibility problems on a page, such as missing labels, keyboa
 - Run axe-core if it's available and include the results.
 - Always end with a "Check by hand" list of what still needs manual testing in Level Access or with a screen reader (NVDA with Chrome, and VoiceOver with Safari).
 
-## Rules (shared by all three agents)
+## Rules (shared by all six agents)
 - Work only on the pages and files the user names, or the files just changed when run from the review switch.
 - Never change shared or global files that other pages rely on without the user's approval. Explain the impact and ask first.
 - Never commit, push or merge.

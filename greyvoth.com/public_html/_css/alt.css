@@ -713,3 +713,54 @@ body.alt #galleryGrid > [class*="col-"] > *{
   position:relative;
   z-index:1;
 }
+
+/* ===== Portfolio: Tornado Health feature ===== */
+body.alt .th-feature{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:32px;
+  align-items:center;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 2px 10px rgba(15,18,32,.08);
+  padding:24px;
+}
+body.alt .th-feature-media{ display:block; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(15,18,32,.12); }
+body.alt .th-feature-media img{ display:block; width:100%; height:auto; transition:transform .3s cubic-bezier(.22,1,.36,1); }
+body.alt .th-feature-media:hover img{ transform:scale(1.02); }
+body.alt .th-feature-label{ margin:0 0 4px; color:#315788; font-weight:700; }
+body.alt .th-feature-lede{ margin:0 0 16px; color:#0f1220; line-height:1.55; max-width:62ch; }
+body.alt .th-highlights{ margin:0 0 20px; padding-left:1.1rem; color:rgb(63 56 56); line-height:1.5; }
+body.alt .th-highlights li{ margin-bottom:8px; }
+body.alt .th-highlights strong{ color:#0f1220; }
+body.alt .nda-sub{ letter-spacing:normal; }
+@media (max-width:991.98px){
+  body.alt .th-feature{ grid-template-columns:1fr; gap:20px; padding:16px; }
+}
+@media (prefers-reduced-motion:reduce){
+  body.alt .th-feature-media img{ transition:none; }
+  body.alt .th-feature-media:hover img{ transform:none; }
+}
+
+/* ===== Portfolio: the password covers only the NDA section, in place ===== */
+html.pw-locked body.alt{ overflow:visible; }
+html.pw-locked body.alt #pageContent{ display:none; }
+body.alt #pwGate{
+  position:static;
+  z-index:auto;
+  padding:0;
+  background:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  justify-content:center;
+}
+body.alt #pwGate .pw-card{
+  max-width:440px;
+  border:0;
+  background:#fff;
+  color:#0f1220;
+  box-shadow:0 2px 10px rgba(15,18,32,.08);
+}
+body.alt #pwGate .pw-title{ font-size:1.1rem; margin:0 0 12px; }
+body.alt #pwReset{ color:#0a3d91; }
+body.alt .text-link{ color:#0a3d91; text-decoration:underline; text-underline-offset:3px; }

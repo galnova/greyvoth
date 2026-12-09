@@ -18,7 +18,7 @@ It becomes the pattern page in a later step. Updated after revision 15: the site
 | Piece | Version | Notes |
 |---|---|---|
 | Bootstrap | 5.3.3 (CDN, SRI) | Layout, utilities, dropdown (megamenu), offcanvas. Themed only through CSS variables. |
-| Font Awesome Free | 6.7.2 (CDN, SRI) | `fontawesome` + `solid` only. Decorative icons have `aria-hidden="true"`. |
+| Font Awesome Free | 6.7.2, self-hosted subset | Solid only, and only the icons the site uses: `css/icons.css` and `assets/fonts/fa-solid-900-subset.woff2` (8 KB, preloaded), instead of the full 170 KB from the CDN. Decorative icons have `aria-hidden="true"`. |
 | Custom CSS | `css/portal.css` | One file: tokens, Bootstrap mapping, base, components, responsive. |
 | Script | `js/portal.js` | Vanilla, deferred. Renders `data/member.json`. |
 
@@ -439,6 +439,7 @@ Short and quiet, so the page feels responsive without calling attention to itsel
 - **Loaded content** fades in over its placeholder (300ms). Placeholders match the real content's size, so nothing shifts (CLS stays under 0.01). Where the default content is known, it's written into the page instead of a placeholder (Programs' "What you get"). **Claim details and EOB** depend almost entirely on the claim, so their content waits invisibly (`data-loading`) over one card-shaped placeholder and appears all at once; on phones the band's facts line holds two lines from the start. Measured on a throttled connection with an empty cache: every page under 0.01 from 320px to 1280px. Only once: a list drawn again later (opening a message, switching family member) updates without fading (`data-settled`).
 - **Plan meters** fill from zero once on load (700ms, `requestAnimationFrame`).
 - All of it is off when the OS asks for reduced motion: meters render at their value, nothing fades or slides.
+- **Adding an icon:** the subset holds only the icons in use, so a new `fa-*` name shows nothing until the subset is rebuilt. Rebuild it from Font Awesome 6.7.2's `fontawesome.min.css` and `fa-solid-900.ttf`: keep every non-icon rule, keep the `--fa` rules for icon names found in the pages, `js/portal.js` and `data/*.json`, and subset the font to those code points (fontTools `pyftsubset`, woff2). Icon names built in the script (file types, program icons from the data) count too.
 - **Programs page only:** hovering a program card (or tabbing into it) bounces its icon once; hovering a perk beats its icon once. These use Font Awesome's own `fa-bounce` / `fa-beat` keyframes, play one time, and are off under reduced motion.
 - Don't add: scroll-triggered reveals, parallax, looping or attention-seeking animation, arrow nudges on hover (tried and removed), or motion on the action strip's button.
 
@@ -488,7 +489,7 @@ Published on the case study (`case-study.html#cs-testing`). Tools: axe-core 4.14
 | Accessibility, WCAG 2.2 AA | axe-core 4.14.1 (every WCAG 2.0, 2.1 and 2.2 A and AA rule, plus best practices) in a real browser, Microsoft Edge 158. All 22 pages at 375px and 1280px, and in their states: form errors, open menus and dialogs, the phone menu, flipped ID cards, search results and empty states, sent messages, each appeal step. | 0 violations |
 | What axe can't see | Scripted measurements: checkbox and radio outlines (1.8:1 contrast, now 5:1), where focus lands after every action, no focus ring drawn on arrival, and the optical centering of arrows, badges and counters, measured in pixels. | Fixed and re-measured |
 | Valid HTML | html-validate 8.18.2, standard rules, on all 22 pages, both shared partials, and each page as rendered in the browser. | 0 errors |
-| Consistent structure | A script checks every page: the same head (Bootstrap and Font Awesome from a CDN with integrity hashes), one h1, landmarks, heading order, unique ids, no inline styles, no !important. | 0 problems |
+| Consistent structure | A script checks every page: the same head (Bootstrap from a CDN with integrity hashes, the site's own icon subset), one h1, landmarks, heading order, unique ids, no inline styles, no !important. | 0 problems |
 | Links | Every link and #section jump on all pages and in the shared header and footer, checked against real files and ids. | 0 broken |
 | Layout shift while loading | On a slowed connection (150ms latency, about 1.6 Mbps, 4× slower CPU) with an empty cache, every page at 320, 375, 768 and 1280px. Worst: 0.008 (Claims, 320px). Before the fixes: up to 0.45. | Under 0.01 everywhere |
 | Small screens and zoom | Every page at 375px and 1280px; most also at 320, 768, 1024 and 1440px. 320px wide is the same as 400% zoom on a laptop. | No sideways scrolling |

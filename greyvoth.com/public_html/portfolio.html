@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Greyvoth - Portfolio</title>
+  <title>Keith Jeter · Portfolio</title>
+  <meta name="description" content="Portfolio of Keith Jeter, lead product designer: the Tornado Health case study and enterprise healthcare UX for Blue Cross Blue Shield of Michigan.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -23,29 +24,6 @@
 </head>
 
 <body class="alt">
-
-<div id="pwGate" class="pw-gate" aria-hidden="true">
-  <div class="pw-card" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
-    <h1 id="pwTitle" class="pw-title">Please enter password</h1>
-    <p class="pw-sub small mb-3">This page is locked.</p>
-
-    <form id="pwForm" class="d-grid gap-2" autocomplete="off">
-      <label class="visually-hidden" for="pwInput">Password</label>
-      <input id="pwInput" type="password" class="form-control form-control-lg" placeholder="Password" required>
-      <button type="submit" class="btn btn-primary btn-lg w-100">Unlock</button>
-
-      <div id="pwErr" class="alert alert-danger py-2 px-3 mb-0" role="alert" style="display: none;">
-        Wrong password.
-      </div>
-
-      <button type="button" id="pwReset" class="btn btn-link text-decoration-none small">
-        Clear saved unlock
-      </button>
-    </form>
-  </div>
-</div>
-
-<div id="pageContent">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -75,15 +53,64 @@
 
   <section class="section-bg gv-section">
     <div class="container hero gv-container">
-      <h1 class="mb-2">Projects Portfolio</h1>
+      <h1 class="mb-2">Portfolio</h1>
       <p class="m-0">
-        Here are a few of my most recent projects with a brief explanation of the thought process behind the creation and implementation.
+        Lead product designer. 12 years designing member experiences for more than 5 million Blue Cross Blue Shield of Michigan members. <a class="text-link" href="about.html#resume">See my resume</a>.
       </p>
     </div>
   </section>
 
-  <section class="section-bg gv-section">
+  <section class="section-bg gv-section" aria-labelledby="th-title">
     <div class="container gv-container py-4 py-md-5">
+      <div class="th-feature">
+        <a class="th-feature-media" href="tornado_health/case-study.html" tabindex="-1" aria-hidden="true">
+          <img src="2026/tornado-health-home.jpg" width="1920" height="1200" alt="" loading="eager" decoding="async">
+        </a>
+        <div class="th-feature-body">
+          <p class="th-feature-label">Featured case study</p>
+          <h2 id="th-title" class="gv-section-title">Tornado Health</h2>
+          <p class="th-feature-lede">A 22-page health plan member portal. I designed it and directed an AI coding agent to build it: I set the rules and made every design call, and Claude Code wrote the code.</p>
+          <ul class="th-highlights">
+            <li><strong>22 pages in about 20 hours.</strong> Coverage, claims, find care, cost estimates, ID cards, messages and appeals.</li>
+            <li><strong>WCAG 2.2 AA from the start.</strong> 0 automated accessibility violations on every page, on desktop and phone.</li>
+            <li><strong>A real design system.</strong> One stylesheet of tokens, shared components and written design rules.</li>
+          </ul>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary px-4" href="tornado_health/case-study.html">Read the case study</a>
+            <a class="btn btn-secondary px-4" href="tornado_health/index.html">Try the portal</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-bg gv-section" aria-labelledby="bcbsm-title">
+    <div class="container gv-container py-4 py-md-5">
+
+      <h2 id="bcbsm-title" class="gv-section-title">Blue Cross Blue Shield of Michigan</h2>
+      <p class="gv-section-sub nda-sub mb-3">UX and UI for the member portal and mobile app, used by more than 5 million members. This work is under NDA: ask me for the password, or I&#x27;ll walk you through it in an interview.</p>
+
+      <div id="pwGate" class="pw-gate" aria-hidden="true">
+        <div class="pw-card">
+          <h3 class="pw-title">Enter the password to see this work</h3>
+
+          <form id="pwForm" class="d-grid gap-2" autocomplete="off">
+            <label class="visually-hidden" for="pwInput">Password</label>
+            <input id="pwInput" type="password" class="form-control form-control-lg" placeholder="Password" required>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Unlock</button>
+
+            <div id="pwErr" class="alert alert-danger py-2 px-3 mb-0" role="alert" style="display: none;">
+              Wrong password.
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div id="pageContent">
+
+      <div class="text-end">
+        <button type="button" id="pwReset" class="btn btn-link small p-0">Lock this section</button>
+      </div>
 
       <ul class="nav nav-tabs justify-content-center" id="portfolioTabs" role="tablist">
         <li class="nav-item" role="presentation">
@@ -820,6 +847,8 @@
 
       </div>
 
+      </div>
+
     </div>
   </section>
 
@@ -853,8 +882,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="_js/global.js"></script>
-
-</div>
 
 </body>
 </html>
