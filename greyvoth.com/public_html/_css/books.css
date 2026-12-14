@@ -148,7 +148,10 @@
   width: 100%;
   height: auto;
   max-height: none;
-  object-fit: initial;
+  /* Every cover shows at the same US Letter shape, whatever its file size */
+  aspect-ratio: 1240 / 1605;
+  object-fit: cover;
+  object-position: center top;
   border-radius: 2px 6px 6px 2px;
   transform: rotateY(-18deg) rotateX(3deg);
   transform-origin: left center;
@@ -257,6 +260,13 @@
 .book-buy-store {
   font-size: 1.15rem;
   font-weight: 700;
+}
+
+/* Homepage banner: print and digital buttons share one width */
+#bookCarousel .book-buy {
+  min-width: 16rem;
+  align-items: center;
+  text-align: center;
 }
 
 /* Book switcher: cover thumbnails with an autoplay progress bar */
