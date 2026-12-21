@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Lock the NDA section before first paint so the page does not jump. Key must match KEY in _js/global.js. -->
+  <script>try{if(localStorage.getItem("gv_portfolio_unlocked_v1")!=="1")document.documentElement.classList.add("pw-locked")}catch(e){document.documentElement.classList.add("pw-locked")}</script>
   <title>Product Design Portfolio of Keith Jeter | Greyvoth</title>
   <meta name="description" content="Portfolio of Keith Jeter, lead product designer: the Tornado Health case study and enterprise healthcare UX for Blue Cross Blue Shield of Michigan.">
   <link rel="canonical" href="https://greyvoth.com/portfolio.html">
@@ -26,6 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=ABeeZee:ital@0;1&display=swap" rel="stylesheet">
+  <!-- Start the main ABeeZee font file early so text doesn't jump when it arrives. Update if Google Fonts changes the file. -->
+  <link rel="preload" href="https://fonts.gstatic.com/s/abeezee/v23/esDR31xSG-6AGleN2tWkkA.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css?v=2">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
