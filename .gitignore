@@ -2,3 +2,6 @@
 
 # Python scripts
 *.py
+
+# Keep the game's art export script (the rule above would skip it)
+!ai_bored_meeting-dev/art/tools/*.py

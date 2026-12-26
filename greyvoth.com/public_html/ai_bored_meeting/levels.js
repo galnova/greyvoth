@@ -1,0 +1,211 @@
+'use strict';
+// Level data for AI BORED MEETING. Positions are in 16px tiles unless noted.
+// zones: [startTile, theme] where theme is office | glitch | ai | board | cafeteria | rooftop | sewer | bathroom | mainframe.
+// world: the world name shown on the intro crawl, the HUD and the "CLEARED" banner
+// (levels without one get an automatic "LEVEL ONE/TWO..." title).
+// Objects (all optional):
+//   pillars [tx]                 windows [[tx, 'window'|'window_blinds'|'panorama', y]]
+//   wallDecor [[piece, tx, y]]   props [[piece, tx]] (stand on the floor, decorative)
+//   desks [[tx, monitorPiece]]   (top is a jump-through platform; a chair is placed after it)
+//   cubicles [[tx, segments]]    filing [tx] / copiers [tx] (solid)
+//   crates [[tx, stack]]         hazardBlocks [[tx, stack]] (solid)
+//   ducts [[tx, length, y]]      (jump-through platforms, y in px)
+//   servers [tx] sparks [tx]     (sparks hurt)
+//   coffee [[tx, y]] keycard [tx, y]   (y = top of the 16px icon, in px)
+//   solidProps [[piece, tx]] (stand on it) / ledgeProps [[piece, tx]] (jump-through top)
+//   enemies [[tx, 'intern'|'bot'|'manager']]   (intern = weakest, manager = toughest)
+//   exit { tx } (elevator, needs the keycard if the level has one)
+//   boss { tx, arena: [fromTx, toTx], type? } (type 'clone' = THOM.EXE sub-boss), tables [tx], screens [[tx, y]]
+//   racks [tx] (mainframe server racks)   sludge [[tx, width]] (sewage pits: jump them)
+
+window.LEVELS = [
+  {
+    name: 'FLOOR 13', world: 'OFFICE WORLD', title: 'THE OLD TIMERS FLOOR', music: 'office', width: 172, start: 5,
+    crawl: [
+      'Thom was just told that AI is replacing his team.',
+      'He wants to talk to HR to save his employees.',
+      'Then he realizes all humans have been replaced by AI.',
+      'He must reach HR and see if he can stop this.',
+    ],
+    zones: [[0, 'office'], [118, 'glitch']],
+    pillars: [0, 20, 44, 70, 96, 122, 170],
+    windows: [[7, 'window_day', 40], [25, 'window_blinds_day', 40], [37, 'window_day', 40], [51, 'window_blinds_day', 40],
+              [62, 'window_day', 40], [77, 'window_day', 40], [104, 'window_blinds_day', 40], [130, 'window_day', 40]],
+    wallDecor: [['clock', 13, 36], ['poster', 17, 52], ['employee_photo', 33, 60], ['calendar', 58, 56],
+                ['camera', 41, 22], ['camera', 89, 22], ['camera', 141, 22], ['exit_sign', 165, 44],
+                ['light_switch', 5, 100], ['poster', 113, 52], ['clock', 100, 36]],
+    props: [['door', 2], ['plant', 11], ['water_cooler', 22], ['coffee_machine', 35], ['trash', 30],
+            ['wet_floor', 46], ['vending', 64], ['bookshelf', 67], ['plant', 72], ['cardboard_box', 98],
+            ['plant', 116], ['trash', 131]],
+    desks: [[8, 'monitor'], [26, 'monitor'], [47, 'monitor_ai'], [74, 'monitor'], [80, 'monitor_ai']],
+    cubicles: [[13, 4], [57, 5], [108, 4]],
+    filing: [32, 92, 102],
+    copiers: [52],
+    crates: [[84, 1], [86, 2], [88, 3]],
+    ducts: [[38, 5, 96], [90, 6, 64]],
+    servers: [120, 124, 134, 138, 152, 156],
+    sparks: [128, 146],
+    coffee: [[40, 76], [76, 148], [127, 148]],
+    keycard: [94, 44],
+    enemies: [[18, 'intern'], [28, 'intern'], [36, 'intern'], [43, 'bot'], [50, 'bot'], [56, 'bot'], [63, 'bot'],
+              [71, 'bot'], [79, 'bot'], [83, 'bot'], [100, 'bot'], [106, 'bot'], [114, 'bot'], [126, 'bot'],
+              [133, 'bot'], [136, 'manager'], [142, 'bot'], [150, 'bot'], [157, 'manager']],
+    exit: { tx: 164 },
+  },
+  {
+    name: 'FLOOR 27', world: 'SERVER WORLD', title: 'THE SERVER FARM', music: 'server', width: 182, start: 4,
+    crawl: [
+      'Thom survived the trek, a little worn.',
+      'Upstairs, the AI has turned an entire top floor into a server farm..',
+      'HR is still two floors up.',
+    ],
+    zones: [[0, 'glitch'], [12, 'ai']],
+    pillars: [0, 11],
+    windows: [[4, 'window_blinds', 40]],
+    wallDecor: [['camera', 20, 22], ['camera', 60, 22], ['camera', 100, 22], ['camera', 140, 22],
+                ['exit_sign', 175, 44]],
+    props: [['door', 1], ['plant', 8]],
+    desks: [[40, 'monitor_ai'], [70, 'monitor_ai'], [126, 'monitor_ai']],
+    servers: [14, 16, 18, 30, 32, 44, 46, 48, 64, 66, 84, 86, 88, 90, 110, 112, 130, 132, 134, 150, 152],
+    sparks: [24, 25, 38, 56, 57, 76, 96, 97, 120, 142, 143],
+    hazardBlocks: [[26, 2], [36, 1], [37, 2], [58, 3], [59, 2], [78, 2], [98, 1], [99, 3], [122, 2],
+                   [144, 3], [145, 1]],
+    ducts: [[21, 6, 104], [52, 8, 88], [93, 6, 96], [117, 5, 104], [139, 8, 80], [160, 6, 64]],
+    crates: [[62, 1], [104, 2], [106, 1], [156, 1], [158, 2]],
+    coffee: [[56, 68], [101, 148], [143, 60]],
+    keycard: [163, 44],
+    enemies: [[20, 'intern'], [28, 'bot'], [34, 'intern'], [42, 'bot'], [46, 'manager'], [50, 'bot'], [63, 'bot'],
+              [70, 'bot'], [74, 'manager'], [81, 'bot'], [88, 'bot'], [92, 'bot'], [102, 'bot'],
+              [108, 'manager'], [113, 'bot'], [128, 'bot'], [132, 'manager'], [136, 'bot'], [149, 'bot'],
+              [152, 'manager'], [166, 'manager'], [170, 'bot']],
+    exit: { tx: 176 },
+  },
+  {
+    name: 'B3', world: 'WATER CLOSET WORLD', title: 'THE SEWERS', music: 'sewer', width: 168, start: 3,
+    crawl: [
+      'The AI took control of the elevator.',
+      'Instead of going up, it dropped Thom all the way down and sent him to the sewers.',
+      'Somewhere between the sludge and the executive washroom is a way back up.',
+    ],
+    zones: [[0, 'sewer'], [52, 'bathroom'], [92, 'sewer'], [134, 'bathroom']],
+    wallDecor: [['pipe_big', 4, 40], ['pipe_drip', 9, 16], ['grate', 14, 100], ['pipe_drip', 20, 16],
+                ['pipe_big', 26, 56], ['grate', 33, 100], ['pipe_drip', 38, 16], ['pipe_big', 44, 40],
+                ['wc_sign', 55, 40], ['mirror', 59, 74], ['hand_dryer', 64, 92], ['mirror', 72, 74],
+                ['wc_sign', 82, 40], ['hand_dryer', 88, 92],
+                ['pipe_drip', 96, 16], ['grate', 101, 100], ['pipe_big', 108, 40], ['pipe_drip', 114, 16],
+                ['grate', 122, 100], ['pipe_drip', 128, 16],
+                ['wc_sign', 137, 40], ['mirror', 141, 74], ['mirror', 150, 74], ['hand_dryer', 146, 92]],
+    props: [['sewer_ladder', 1], ['sewer_arch', 16], ['sewer_arch', 40], ['toilet', 66], ['stall', 68],
+            ['stall', 75], ['toilet', 80], ['sewer_arch', 104], ['sewer_ladder', 119], ['stall', 145],
+            ['toilet', 154]],
+    ledgeProps: [['sink', 58], ['sink', 71], ['sink', 140]],
+    sludge: [[11, 2], [23, 3], [35, 2], [47, 3], [97, 2], [111, 3], [124, 2], [130, 3]],
+    ducts: [[22, 5, 104], [45, 5, 96], [110, 5, 104], [129, 5, 96]],
+    crates: [[29, 1], [86, 1], [88, 2], [117, 1]],
+    sparks: [62, 84],
+    coffee: [[25, 80], [60, 120], [113, 80], [142, 120]],
+    keycard: [131, 72],
+    enemies: [[8, 'intern'], [18, 'bot'], [28, 'intern'], [32, 'bot'], [42, 'manager'], [56, 'bot'],
+              [64, 'intern'], [70, 'bot'], [78, 'manager'], [90, 'bot'], [100, 'intern'], [106, 'bot'],
+              [116, 'manager'], [122, 'bot'], [136, 'bot'], [144, 'manager'], [152, 'bot']],
+    exit: { tx: 159 },
+  },
+  {
+    name: 'FLOOR 99', world: 'MAIN FRAME WORLD', title: 'THE MAINFRAME', music: 'mainframe', width: 132, start: 3,
+    crawl: [
+      'The elevator opened onto the heart of the machine: the mainframe.',
+      'Every job the AI has stolen is processed here.',
+      'And something in the server room has been studying Thom. It walks like him. It fights like him.',
+    ],
+    zones: [[0, 'mainframe']],
+    racks: [2, 5, 12, 15, 26, 29, 40, 43, 54, 57, 70, 73, 84, 87, 101, 104, 116, 119],
+    wallDecor: [['holo', 8, 40], ['cable_hang', 11, 16], ['cable_hang', 24, 16], ['holo', 33, 40],
+                ['cable_hang', 38, 16], ['holo', 62, 40], ['cable_hang', 68, 16], ['holo', 78, 40],
+                ['cable_hang', 92, 16], ['holo', 108, 30], ['cable_hang', 114, 16], ['cable_hang', 124, 16]],
+    props: [['data_core', 20], ['data_core', 48], ['data_core', 64], ['data_core', 80], ['data_core', 110],
+            ['data_core', 126]],
+    sparks: [18, 35, 46, 61, 76, 90],
+    hazardBlocks: [[22, 2], [36, 1], [50, 2], [51, 1], [66, 3], [82, 2]],
+    ducts: [[30, 5, 96], [58, 6, 88], [86, 5, 96]],
+    crates: [[42, 1], [72, 2]],
+    coffee: [[32, 72], [60, 64], [97, 148]],
+    enemies: [[14, 'bot'], [24, 'intern'], [28, 'bot'], [38, 'manager'], [44, 'bot'], [54, 'intern'],
+              [56, 'bot'], [68, 'manager'], [74, 'bot'], [84, 'bot'], [88, 'manager']],
+    boss: { tx: 122, arena: [104, 128], type: 'clone' },
+  },
+  {
+    name: 'VIP FLOOR', world: 'AI SANCTUM', title: 'AKA HUMAN RESOURCES', music: 'title', width: 64, start: 3,
+    crawl: [
+      'HR has been moved into the boardroom.',
+      'An AI Consultant now runs every meeting, and nobody has seen the CEO in days.',
+      'Thom straightens his tie and takes a deep breath.',
+    ],
+    ceo: 42,
+    zones: [[0, 'board']],
+    pillars: [0, 39],
+    windows: [[5, 'panorama', 24], [19, 'panorama', 24], [32, 'panorama', 24]],
+    wallDecor: [['portrait', 11, 48], ['portrait', 15, 48], ['portrait', 25, 48], ['portrait', 29, 48]],
+    props: [['plant', 2], ['exec_chair', 10], ['bookshelf', 13], ['exec_chair', 23], ['plant', 37],
+            ['exec_chair', 45], ['exec_chair', 58], ['plant', 62]],
+    tables: [48],
+    screens: [[46, 34]],
+    coffee: [[20, 148], [42, 148]],
+    enemies: [[14, 'manager'], [18, 'bot'], [24, 'manager'], [28, 'bot'], [33, 'manager']],
+    boss: { tx: 59, arena: [40, 64] },
+  },
+];
+
+// Two finished levels prepared for later. To put them in the game, move them into LEVELS
+// above the final (boss) level. To try them now, open index.html?future=1&level=3 (or 4).
+window.FUTURE_LEVELS = [
+  {
+    name: 'FLOOR 31', title: 'THE BREAK ROOM', music: 'office', width: 150, start: 4,
+    crawl: [
+      'The break room was the last place humans gathered.',
+      'Now the coffee machine is running on a neural network, and it is not happy to see Thom.',
+      'Somewhere past the microwaves is the next elevator.',
+    ],
+    zones: [[0, 'office'], [10, 'cafeteria']],
+    pillars: [0, 9, 54, 98, 148],
+    windows: [[2, 'window_day', 40], [30, 'window_blinds_day', 40], [76, 'window_day', 40], [118, 'window_blinds_day', 40]],
+    wallDecor: [['menu_board', 16, 54], ['clock', 24, 36], ['menu_board', 62, 54], ['microwave', 14, 125],
+                ['microwave', 44, 125], ['microwave', 92, 125], ['calendar', 70, 56], ['camera', 50, 22],
+                ['camera', 110, 22], ['exit_sign', 141, 44]],
+    props: [['door', 4], ['plant', 7], ['fridge', 18], ['cafe_chair', 21], ['cafe_chair', 30], ['fridge', 48],
+            ['vending', 52], ['coffee_machine', 68], ['cafe_chair', 57], ['cafe_chair', 66], ['water_cooler', 86],
+            ['fridge', 96], ['cafe_chair', 103], ['cafe_chair', 112], ['plant', 126], ['trash', 130]],
+    ledgeProps: [['counter', 12], ['cafe_table', 23], ['cafe_table', 27], ['counter', 40], ['cafe_table', 59],
+                 ['cafe_table', 63], ['counter', 88], ['cafe_table', 105], ['cafe_table', 109]],
+    crates: [[74, 1], [76, 2], [78, 3]],
+    ducts: [[80, 6, 64], [116, 5, 96]],
+    sparks: [36, 84, 122],
+    coffee: [[25, 120], [61, 120], [118, 76]],
+    keycard: [84, 44],
+    enemies: [[16, 'intern'], [22, 'intern'], [30, 'bot'], [36, 'intern'], [44, 'bot'], [50, 'manager'],
+              [58, 'intern'], [64, 'bot'], [70, 'intern'], [82, 'bot'], [92, 'manager'], [100, 'intern'],
+              [106, 'bot'], [112, 'intern'], [120, 'manager'], [128, 'bot'], [134, 'bot']],
+    exit: { tx: 142 },
+  },
+  {
+    name: 'ROOF', title: 'THE ROOFTOP', music: 'server', width: 160, start: 4,
+    crawl: [
+      'The elevator to HR is out. The only way up is across the roof.',
+      'The AI has put the building\'s air conditioning in charge of security.',
+      'The wind is strong. The tie is ready.',
+    ],
+    zones: [[0, 'rooftop']],
+    props: [['roof_door', 1], ['vent_pipe', 10], ['water_tower', 18], ['vent_pipe', 33], ['antenna', 40],
+            ['vent_pipe', 58], ['water_tower', 76], ['antenna', 104], ['vent_pipe', 112], ['vent_pipe', 139]],
+    solidProps: [['hvac', 26], ['hvac', 62], ['hvac', 94], ['hvac', 128]],
+    crates: [[48, 1], [50, 2], [118, 2], [120, 1]],
+    hazardBlocks: [[86, 1], [87, 2], [145, 1]],
+    ducts: [[52, 6, 80], [88, 5, 96], [121, 6, 64]],
+    sparks: [36, 70, 100, 136],
+    coffee: [[31, 112], [90, 76], [133, 112]],
+    keycard: [124, 44],
+    enemies: [[14, 'intern'], [22, 'bot'], [30, 'bot'], [38, 'manager'], [46, 'intern'], [56, 'bot'],
+              [68, 'manager'], [74, 'bot'], [82, 'intern'], [92, 'manager'], [102, 'bot'], [110, 'bot'],
+              [116, 'manager'], [126, 'intern'], [134, 'manager'], [142, 'bot']],
+    exit: { tx: 152 },
+  },
+];

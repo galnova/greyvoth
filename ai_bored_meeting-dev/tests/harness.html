@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Headless test harness: loads the real game, replays scripted input frame by frame,
+     then renders one frame and prints the game state. Driven by tests/run.sh. -->
+<base href="../../greyvoth.com/public_html/ai_bored_meeting/">
+<style>
+  html, body { margin: 0; background: #0b0f1c; }
+  canvas { image-rendering: pixelated; width: 1152px !important; height: 648px !important; display: block; }
+  #log { font: 14px monospace; color: #0f0; padding: 4px; white-space: pre; }
+</style>
+</head>
+<body>
+<canvas id="screen" width="384" height="216"></canvas>
+<div id="log"></div>
+<script>
+  const errs = [];
+  window.onerror = (m, s, l) => { errs.push(m + ' @' + l); };
+  window.requestAnimationFrame = () => 0; // the harness drives update() itself
+</script>
+<script src="assets.js"></script>
+<script src="music.js"></script>
+<script src="story.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+<script>
+  // Hash scenario, comma separated:
+  //   "f:tap|down|up:KeyCode"  input at 60fps frame f     "@N"  total frames to simulate
+  //   "x:N" teleport player to tile N on frame 1           "k"   give the keycard
+  //   "entry" jump to high-score name entry
+  //   "bosshp1" drop the boss to 1 HP once he appears   "punchstun" punch him the first time he is stunned
+  const scen = decodeURIComponent(location.hash.slice(1)).split(',').filter(Boolean);
+  const send = (type, code) => dispatchEvent(new KeyboardEvent(type, { code, key: code }));
+  function run() {
+    if (!IMG.tiles || !IMG.tiles.complete || !IMG.hero.complete || !IMG.boss.complete || !IMG.ceo.complete || !IMG.intern.complete || !IMG.clone.complete || !bg) return setTimeout(run, 50);
+    let total = 120;
+    const at = {};
+    for (const st of scen) {
+      if (st[0] === '@') { total = +st.slice(1); continue; }
+      const [f, act, code] = st.split(':');
+      if (!act || f === 'x') continue;
+      (at[+f] = at[+f] || []).push([act, code]);
+    }
+    const tp = scen.find(s => s.startsWith('x:'));
+    for (let f = 0; f < total; f++) {
+      for (const [act, code] of at[f] || []) {
+        if (act === 'tap') { send('keydown', code); (at[f + 3] = at[f + 3] || []).push(['up', code]); }
+        else send(act === 'down' ? 'keydown' : 'keyup', code);
+      }
+      if (tp && P && mode === 'play' && !P._tp) { P.x = +tp.split(':')[1] * 16 + 8; P._tp = true; }
+      if (scen.includes('k') && P) P.keycard = true;
+      // "entry": jump straight to the high-score name entry with a winning score
+      if (scen.includes('entry') && P && mode === 'title' && f > 5 && !window._en) { P.score = 999999; finishRun(); window._en = true; }
+      if (scen.includes('bosshp1') && boss && boss.hp > 1 && !boss._hp) { boss.hp = 1; boss._hp = true; }
+      // "punchstun": when the boss is first stunned, step up next to him and punch
+      if (scen.includes('punchstun') && boss && boss.state === 'stunned' && !boss._ps) {
+        boss._ps = true; P.x = boss.x - 34; P.face = 1; pressed.KeyZ = true;
+      }
+      update(1 / 60);
+      for (const k in pressed) delete pressed[k];
+    }
+    render();
+    document.getElementById('log').textContent =
+      `mode=${mode} level=${levelIdx + 1} x=${P.x.toFixed(1)} y=${P.y.toFixed(1)} hp=${P.hp} score=${P.score} ` +
+      `anim=${P.anim} face=${P.face} combo=${P.combo} best=${P.comboBest} robots=${robots.length} keycard=${P.keycard} cam=${cam}` +
+      (boss ? ` boss=${boss.state} bossHp=${boss.hp}` : '') + `\nerrors: ${errs.join(' | ') || 'none'}`;
+  }
+  run();
+</script>
+</body>
+</html>

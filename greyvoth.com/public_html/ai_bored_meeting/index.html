@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0f1c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>AI Bored Meeting</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f1c; overflow: hidden; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+         font: 13px/1.4 ui-monospace, Consolas, monospace; color: #8792b0; }
+  canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block;
+           box-shadow: 0 0 0 2px #1c2132, 0 12px 40px #000a; }
+  .keys b { color: #e6eaf2; font-weight: 600; }
+
+  /* ---- phones and tablets ---- */
+  body.touch { gap: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+  body.touch .keys { display: none; }
+  body.touch canvas { box-shadow: none; }
+  #touch, #rotate { display: none; }
+  body.touch #touch { display: block; position: fixed; inset: 0; pointer-events: none; }
+  #touch > * { pointer-events: auto; touch-action: none; }
+  #dpad { position: absolute; left: calc(16px + env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom));
+          width: 148px; height: 148px; border-radius: 50%; background: rgba(20, 26, 46, .45);
+          border: 2px solid rgba(255, 255, 255, .18); }
+  #dpad span { position: absolute; width: 46px; height: 46px; display: grid; place-items: center;
+               font: 22px/1 sans-serif; color: rgba(255, 255, 255, .7); }
+  #dpad .u { left: 51px; top: 4px; } #dpad .d { left: 51px; bottom: 4px; }
+  #dpad .l { left: 4px; top: 51px; } #dpad .r { right: 4px; top: 51px; }
+  #dpad.up .u, #dpad.down .d, #dpad.left .l, #dpad.right .r { color: #ffd23c; text-shadow: 0 0 8px #ffd23c; }
+  .btns { position: absolute; right: calc(14px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom));
+          width: 214px; height: 168px; }
+  .btns button { position: absolute; width: 76px; height: 76px; border-radius: 50%; color: #fff;
+                 font: 700 12px ui-monospace, Consolas, monospace; letter-spacing: .5px;
+                 border: 2px solid rgba(255, 255, 255, .35); background: rgba(236, 24, 70, .55); }
+  .btns .a { right: 0; bottom: 0; background: rgba(42, 140, 255, .6); }
+  .btns .b { right: 86px; bottom: 8px; }
+  .btns .c { right: 42px; bottom: 88px; background: rgba(255, 210, 60, .65); color: #1c2132; }
+  .btns .r { right: 128px; bottom: 88px; width: 60px; height: 60px; font-size: 12px; background: rgba(255, 120, 40, .7); }
+  .bar { position: absolute; top: calc(6px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+         display: flex; gap: 8px; }
+  .bar button { width: 40px; height: 34px; border-radius: 8px; color: #fff; font: 15px/1 sans-serif;
+                background: rgba(20, 26, 46, .55); border: 1px solid rgba(255, 255, 255, .22); }
+  #touch button.on { transform: scale(.92); filter: brightness(1.5); }
+  @media (orientation: portrait) {
+    body.touch #rotate { display: flex; position: fixed; inset: 0; z-index: 10; padding: 24px; gap: 14px; box-sizing: border-box;
+                         flex-direction: column; align-items: center; justify-content: center; text-align: center;
+                         background: #0b0f1c; color: #e6eaf2; font: 16px/1.5 ui-monospace, Consolas, monospace; }
+    #rotate b { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="screen" width="384" height="216"></canvas>
+<div class="keys"><b>←→</b> move &nbsp; <b>↓</b> crouch &nbsp; <b>Space/↑</b> jump (↓+jump drops) &nbsp;
+  <b>Z</b> punch (↓+Z low punch) &nbsp; <b>X</b> kick (in the air: flying kick) &nbsp; <b>↑</b> at elevator &nbsp;
+  <b>P</b> pause &nbsp; <b>M</b> mute &nbsp; 🎮 gamepad works too</div>
+
+<div id="touch">
+  <div class="bar">
+    <button data-key="KeyP" aria-label="Pause">❚❚</button>
+    <button data-key="KeyM" aria-label="Mute">♪</button>
+    <button data-key="KeyO" aria-label="Settings">⚙</button>
+    <button id="fullscreen" aria-label="Full screen">⛶</button>
+  </div>
+  <div id="dpad" aria-label="Move"><span class="u">▲</span><span class="l">◀</span><span class="r">▶</span><span class="d">▼</span></div>
+  <div class="btns">
+    <button class="r" data-key="KeyV">RAGE</button>
+    <button class="c" data-key="KeyX">KICK</button>
+    <button class="b" data-key="KeyZ">PUNCH</button>
+    <button class="a" data-key="Space">JUMP</button>
+  </div>
+</div>
+<div id="rotate"><b>⟳</b>Turn your phone sideways to play<br>AI BORED MEETING</div>
+
+<script src="assets.js"></script>
+<script src="music.js"></script>
+<script src="story.js"></script>
+<script src="levels.js"></script>
+<script src="game.js"></script>
+<script src="touch.js"></script>
+</body>
+</html>
