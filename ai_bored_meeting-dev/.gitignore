@@ -1,0 +1,21 @@
+# Test screenshots (tests/run.sh writes these)
+tests/out/
+
+# Preview renders: rebuilt any time by art/tools/build_*.ps1
+art/**/preview/
+art/**/*_2x.png
+art/**/*_3x.png
+art/**/*_4x.png
+art/**/*_8x.png
+art/hero/hair_variants*.png
+art/tiles/mockup*.png
+
+# Old version snapshots from before the project used git (kept on this PC only)
+art/**/v[0-9]/
+art/tools/*_v[0-9]*.lua
+
+# OS and editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
